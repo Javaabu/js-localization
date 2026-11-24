@@ -152,12 +152,6 @@ jobs:
 
     name: JavaScript
 
-    env:
-      # @javaabu/i18n isn't on npm yet: build it from this commit, next to the
-      # checkout, where package.json links it from (link:../i18n). The commit
-      # is pinned so the committed dist/ stays reproducible.
-      I18N_REF: cb07e986968f76189d17ed1647987e90ddb917f7
-
     steps:
       - uses: actions/checkout@v5
 
@@ -188,14 +182,6 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-
-      - name: Build @javaabu/i18n
-        run: |
-          git clone --quiet https://github.com/Javaabu/i18n.git ../i18n
-          cd ../i18n
-          git checkout --quiet "$I18N_REF"
-          pnpm install --frozen-lockfile
-          pnpm build
 
       - name: Install npm dependencies
         run: pnpm install --frozen-lockfile

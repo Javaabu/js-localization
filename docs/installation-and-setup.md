@@ -24,7 +24,7 @@ Then install `@javaabu/i18n` from npm, if your app builds with Vite. `php artisa
 
 ```bash
 php artisan manifest:check
-npm install @javaabu/i18n   # github:Javaabu/i18n#main until it's on npm
+npm install @javaabu/i18n
 ```
 
 # Blade pages: done

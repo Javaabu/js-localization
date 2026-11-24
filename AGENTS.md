@@ -27,7 +27,7 @@
 - Follow the Javaabu PHP guidelines (`vendor/javaabu/boost-javaabu-guidelines`): snake_case variables and properties, `#[Test]` methods named `it_…`, early returns, no `else`.
 - Read lines through the loader (`JsLocalization`), never by walking `lang/` yourself, so JS sees what PHP sees.
 - `laravel/ai` is optional: never reference its classes outside `src/Translate/TranslationAgent.php` and `AiTranslator::translate()`. Tests use `TranslationAgent::fake()`; the `ai` test group is excluded in the CI job without it.
-- `@javaabu/i18n` isn't on npm yet: it's linked from `../i18n` (`link:../i18n`), and CI clones Javaabu/i18n at a pinned commit (`I18N_REF` in the workflow). Bump both together; rebuild `dist/`.
+- `@javaabu/i18n` comes from npm. After bumping it, run `pnpm build` and commit `dist/`.
 - After changing `js/src` or `resources/js`, run `pnpm build` and commit `dist/`.
 - Every user-facing string goes in `lang/en` and `lang/dv`; tests use Thaana for user-facing behaviour.
 - Every change needs tests, its docs page (every config key and command option is checked by `tests/Unit/DocsTest.php`), `llms.txt` if a page is added, the Boost skill if usage changes, and a line in `CHANGELOG.md`.

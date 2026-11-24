@@ -4,6 +4,8 @@ All notable changes to `javaabu/js-localization` are documented in this file.
 
 ## Unreleased
 
+- `@javaabu/i18n` now comes from npm (`^0.1.0`) instead of a local link, and `dist/` is rebuilt with it.
+
 Initial development of v1.0, the successor of [Javaabu/Laravel-JS-Localization](https://github.com/Javaabu/Laravel-JS-Localization):
 
 - Translations are read through Laravel's translation loader: app and framework files, nested groups, JSON lines, and packages' lines with `lang/vendor` overrides.

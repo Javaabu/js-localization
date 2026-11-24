@@ -68,7 +68,7 @@ configure({ loader })
 ## Testing
 
 ```bash
-composer install && pnpm install   # @javaabu/i18n is linked from ../i18n until it's on npm
+composer install && pnpm install
 composer test                      # PHPUnit
 composer lint                      # Pint
 pnpm lint && pnpm format:check && pnpm typecheck
