@@ -20,16 +20,9 @@
             "role": "Developer"
         }
     ],
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/Javaabu/manifest",
-            "no-api": true
-        }
-    ],
     "require": {
         "php": "^8.4",
-        "javaabu/manifest": "^1.0@dev",
+        "javaabu/manifest": "^1.0@alpha",
         "laravel/framework": "^12.0 || ^13.0"
     },
     "require-dev": {
