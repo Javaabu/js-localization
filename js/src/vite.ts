@@ -61,9 +61,11 @@ export function exportTranslations(root: string, command: string): Translations 
   try {
     output = execSync(command, { cwd: root, stdio: "pipe", encoding: "utf8", maxBuffer: 256 * 1024 * 1024 })
   } catch (error) {
-    const stderr = (error as { stderr?: string }).stderr?.trim()
+    // Artisan prints exceptions to stdout, so fall back to it when stderr is empty.
+    const { stderr, stdout } = error as { stderr?: string; stdout?: string }
+    const detail = stderr?.trim() || stdout?.trim()
 
-    throw new Error(`[javaabu/js-localization] "${command}" failed.${stderr ? `\n${stderr}` : ""}`, { cause: error })
+    throw new Error(`[javaabu/js-localization] "${command}" failed.${detail ? `\n${detail}` : ""}`, { cause: error })
   }
 
   let data: unknown

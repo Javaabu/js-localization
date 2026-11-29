@@ -29,6 +29,10 @@ class ExportCommand extends Command
 
     public function handle(JsLocalization $localization, TranslationWriter $writer, Filesystem $files): int
     {
+        // Exports run at build time (the Vite plugin runs this command), often during a deploy
+        // before the app's cache store is reachable or migrated. The cache only helps the endpoint.
+        config(['js-localization.cache.enabled' => false]);
+
         if ($this->option('no-sort')) {
             config(['js-localization.sort' => false]);
         }

@@ -16,6 +16,8 @@ php artisan lang:js
    INFO  Exported 2 locales.
 ```
 
+`lang:js` reads the language files fresh every time and never touches your cache store, so it works during a deploy before the database or Redis is ready, or before `migrate` has created the cache table.
+
 # What's exported
 
 Exactly what `__()` sees in PHP, read through Laravel's translation loader:

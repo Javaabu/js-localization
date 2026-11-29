@@ -41,6 +41,21 @@ class ExportCommandTest extends TestCase
     }
 
     #[Test]
+    public function it_exports_without_the_apps_cache_store(): void
+    {
+        // A database cache with no cache table, like a deploy that builds before it migrates.
+        config(['cache.default' => 'database']);
+
+        $this->artisan('lang:js', ['--stdout' => true])
+            ->expectsOutputToContain('"Save":"ސޭވްކުރޭ"')
+            ->assertSuccessful();
+
+        $this->artisan('lang:js')->assertSuccessful();
+
+        $this->assertEquals('ސޭވްކުރޭ', $this->readJson(resource_path('js/translations/dv.json'))['Save']);
+    }
+
+    #[Test]
     public function it_writes_unescaped_thaana(): void
     {
         $this->artisan('lang:js')->assertSuccessful();

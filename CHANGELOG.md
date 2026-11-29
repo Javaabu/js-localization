@@ -4,6 +4,8 @@ All notable changes to `javaabu/js-localization` are documented in this file.
 
 ## Unreleased
 
+- `lang:js` no longer uses the app's cache store, so builds no longer fail when the cache isn't reachable yet (a `database` cache before `migrate`, say).
+- When the Vite plugin's export command fails, its error shows what the command printed to stdout if stderr is empty, which is where artisan prints exceptions.
 - `@javaabu/i18n` now comes from npm (`^0.1.0`) instead of a local link, and `dist/` is rebuilt with it.
 
 Initial development of v1.0, the successor of [Javaabu/Laravel-JS-Localization](https://github.com/Javaabu/Laravel-JS-Localization):

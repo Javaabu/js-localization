@@ -30,6 +30,12 @@ describe("exportTranslations()", () => {
     )
   })
 
+  it("shows what a failing command printed to stdout when stderr is empty", () => {
+    expect(() =>
+      exportTranslations(process.cwd(), "node -e 'console.log(\"no such table: cache\"); process.exit(1)'"),
+    ).toThrow(/failed\.\nno such table: cache/)
+  })
+
   it("explains output that isn't JSON", () => {
     expect(() => exportTranslations(process.cwd(), "echo hello")).toThrow(/didn't print JSON/)
   })

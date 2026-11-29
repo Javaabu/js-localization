@@ -73,7 +73,7 @@ See [Blade pages](../basic-usage/blade).
 
 | Key | Default | What it does |
 | --- | --- | --- |
-| `cache.enabled` | `true` | Cache exported lines. The cache key includes a fingerprint of every language file, so a changed file is picked up right away. |
+| `cache.enabled` | `true` | Cache exported lines for the endpoint. The cache key includes a fingerprint of every language file, so a changed file is picked up right away. `lang:js` and the Vite plugin never use the cache. |
 | `cache.store` | `null` | The cache store. `null` is the default store. |
 
 # Missing translations
